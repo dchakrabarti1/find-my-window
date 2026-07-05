@@ -1,6 +1,6 @@
 # Find My Window
 
-Find meeting times by collecting when participants are **unavailable** — not when they're free.
+Find 'when2meet' by collecting when participants are **unavailable** — not when they're free.
 
 ## Tech Stack
 
