@@ -1,0 +1,48 @@
+// Prisma schema for When Not To Meet
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Group {
+  id        String   @id @default(cuid())
+  name      String
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  dayStart  String // Daily meeting window start, e.g. "09:00"
+  dayEnd    String // Daily meeting window end, e.g. "17:00"
+  createdAt DateTime @default(now())
+
+  participants Participant[]
+
+  @@index([createdAt])
+}
+
+model Participant {
+  id      String @id @default(cuid())
+  name    String
+  groupId String
+  group   Group  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  busySlots BusySlot[]
+
+  @@index([groupId])
+}
+
+model BusySlot {
+  id            String   @id @default(cuid())
+  participantId String
+  startTime     DateTime
+  endTime       DateTime
+  createdAt     DateTime @default(now())
+
+  participant Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  @@index([participantId])
+  @@index([startTime, endTime])
+}
